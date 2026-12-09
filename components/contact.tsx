@@ -83,10 +83,10 @@ export function Contact() {
             />
             <ContactChannel
               href={INSTAGRAM_URL}
-              ariaLabel="Abrir o Instagram da RM Code (@rmcode.ia) em nova aba"
+              ariaLabel="Abrir o Instagram da RM Code em nova aba"
               icon={<InstagramIcon className="size-6" />}
               title="Confira nosso instagram"
-              subtitle="Projetos e novidades da RM Code"
+              subtitle="Bastidores, projetos e novidades da RM Code"
             />
           </Reveal>
 
