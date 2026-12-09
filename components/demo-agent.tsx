@@ -242,7 +242,7 @@ export function DemoAgent({ className }: { className?: string }) {
                         )}
                       >
                         {hour}
-                        <span className="sr-only">{st === 0 ? ' livre' : st === 1 ? ' ocupado' : ' seu horário'}</span>
+                        <span className="sr-only">{st === 0 ? ' livre' : st === 1 ? ' ocupado' : ' seu pedido'}</span>
                       </li>
                     ))}
                   </ul>
@@ -253,7 +253,7 @@ export function DemoAgent({ className }: { className?: string }) {
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground" aria-hidden="true">
             <span>▢ livre</span>
             <span className="line-through">ocupado</span>
-            <span className="text-primary">■ seu horário</span>
+            <span className="text-primary">■ seu pedido</span>
           </p>
         </section>
 

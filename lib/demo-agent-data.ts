@@ -82,7 +82,7 @@ export const INSURANCE_NOTE =
 /** Capacidades listadas ao lado do chat. */
 export const CAPABILITIES: { icon: IconName; title: string; text: string }[] = [
   { icon: 'clock', title: 'Atendimento 24/7', text: 'Responde dúvidas frequentes a qualquer hora, sem fila.' },
-  { icon: 'calendar', title: 'Agenda em tempo real', text: 'Agenda, remarca e cancela, e a agenda se atualiza na hora.' },
+  { icon: 'calendar', title: 'Pedidos de horário em tempo real', text: 'Registra, troca e cancela pedidos de horário, e a agenda se atualiza na hora. A equipe confirma.' },
   { icon: 'tag', title: 'Serviços, valores e pagamento', text: 'Informa o que você cadastrar: serviços, preços, formas de pagamento e convênios.' },
   { icon: 'user', title: 'Qualificação de leads', text: 'Coleta nome e necessidade, uma pergunta por vez, e entrega organizado.' },
   { icon: 'headset', title: 'Passagem para humano', text: 'Chama a equipe com o histórico da conversa, sem o cliente repetir nada.' },

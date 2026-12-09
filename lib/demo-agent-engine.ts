@@ -143,16 +143,16 @@ function runAction(state: DemoState, action: string): { state: DemoState; reply:
     const slots = structuredClone(state.slots)
     if (state.mine) slots[state.mine.key][state.mine.hour] = 0
     slots[key][hour] = 2
-    const next = log({ ...state, slots, mine: { key, hour } }, 'calendar', `Reservou ${sv.short} amanhã às ${hour}`)
+    const next = log({ ...state, slots, mine: { key, hour } }, 'calendar', `Anotou o pedido de ${sv.short} amanhã às ${hour}`)
     return {
-      state: log(next, 'bell', 'Programou o lembrete automático'),
+      state: log(next, 'bell', 'Avisou que a equipe confirma o horário'),
       reply: {
-        text: `Pronto! **${sv.name}** agendado para amanhã às **${hour}**. (Exemplo: na versão real, a equipe confirma o horário.)`,
+        text: `Anotei a sua preferência: **${sv.name}**, amanhã às **${hour}**. A equipe confirma o horário com você.`,
         items: [
-          { icon: 'bell', label: 'Lembrete', text: 'enviado 24 h antes' },
-          { icon: 'refresh', label: 'Mudou de ideia?', text: 'é só pedir para remarcar ou cancelar' },
+          { icon: 'bell', label: 'Próximo passo', text: 'a equipe confirma o horário' },
+          { icon: 'refresh', label: 'Mudou de ideia?', text: 'é só pedir para trocar ou cancelar o pedido' },
         ],
-        chips: [['valores', 'Quanto custa?'], ['cancelar', 'Cancelar horário'], ['lead', 'Quero uma proposta']],
+        chips: [['valores', 'Quanto custa?'], ['cancelar', 'Cancelar pedido'], ['lead', 'Quero uma proposta']],
       },
     }
   }
@@ -202,16 +202,16 @@ function runAction(state: DemoState, action: string): { state: DemoState; reply:
       return { state, reply: { text: INSURANCE_NOTE, chips: [['agendar', 'Agendar horário'], ['humano', 'Falar com a equipe']] } }
     case 'cancelar': {
       if (!state.mine) {
-        return { state, reply: { text: 'Você ainda não tem horário marcado nesta conversa. Quer agendar um?', chips: [['agendar', 'Agendar horário']] } }
+        return { state, reply: { text: 'Você ainda não tem pedido de horário nesta conversa. Quer fazer um?', chips: [['agendar', 'Agendar horário']] } }
       }
       const { key, hour } = state.mine
       const slots = structuredClone(state.slots)
       slots[key][hour] = 0
       const sv = svcOf(key)
       return {
-        state: log({ ...state, slots, mine: null }, 'refresh', `Cancelou ${sv?.short} às ${hour} e liberou a agenda`),
+        state: log({ ...state, slots, mine: null }, 'refresh', `Cancelou o pedido de ${sv?.short} às ${hour}`),
         reply: {
-          text: `Tudo certo: o horário de **${sv?.short}** às ${hour} foi cancelado e já voltou para a agenda. Quer escolher outro?`,
+          text: `Tudo certo: o pedido de **${sv?.short}** às ${hour} foi cancelado e o horário voltou para a agenda. Quer escolher outro?`,
           chips: [['agendar', 'Agendar de novo']],
         },
       }
